@@ -89,12 +89,15 @@ export default function Contact() {
           </p>
 
           <a
-            href={`mailto:${email}?subject=Portfolio%20Enquiry`}
-            className="primary-button"
-          >
-            Send Email
-            <ArrowUpRight size={18} />
-          </a>
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=nikhilshet299%40gmail.com&su=Portfolio%20Enquiry"
+  target="_blank"
+  rel="noreferrer"
+  className="primary-button"
+>
+  <Mail size={18} />
+  Send Email
+  <ArrowUpRight size={18} />
+</a>
         </div>
       </motion.section>
     </main>
