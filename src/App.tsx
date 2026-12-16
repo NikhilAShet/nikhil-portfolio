@@ -17,15 +17,28 @@ import Contact from "./pages/Contact";
 import "./styles.css";
 
 function PortfolioApp() {
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    return (localStorage.getItem("portfolio-theme") as "light" | "dark") || "light";
-  });
+  
+const [theme, setTheme] = useState<"light" | "dark">(() => {
+  try {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    return savedTheme === "dark" ? "dark" : "light";
+  } catch {
+    // Use the default theme when browser storage is unavailable.
+    return "light";
+  }
+});
 
-  const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    localStorage.setItem("portfolio-theme", newTheme);
-  };
+const toggleTheme = () => {
+  const newTheme = theme === "light" ? "dark" : "light";
+  setTheme(newTheme);
+
+  try {
+    window.localStorage.setItem("portfolio-theme", newTheme);
+  } catch {
+    // Theme switching still works for the current session.
+  }
+};
+
 
   return (
     <div className="portfolio" data-theme={theme}>
